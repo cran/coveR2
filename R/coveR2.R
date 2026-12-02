@@ -15,7 +15,8 @@
 #' returns the output canopy attributes. It is also possible to export the classified image.
 #' @param filename Character. The input image filename
 #' @param channel Integer. The band number corresponding to the blue channel. Default value is 3
-#' @param thdmethod Character. The method used to threshold the image, using the [autothresholdr::auto_thresh()] function. For details, see <https://imagej.net/plugins/auto-threshold>. Default = 'Otsu'.
+#' @param thdmethod Character. The method used to threshold the image, using the [autothresholdr::auto_thresh()] function. For details, see <https://imagej.net/plugins/auto-threshold>. Default = 'Otsu'. 
+#' A dual thresholding is also considered using the `dual` function following Macfarlane 2011 \doi{10.1016/j.agrformet.2011.01.019}
 #' @param gapmethod Character. The method used to classify large and small gaps. Default = 'macfarlane'
 #' @param thd Numeric. The large gap threshold, as a function of the image size. Used only when method = 'macfarlane'. Default = 1.3/100
 #' @param k Numeric The extinction coefficient at the zenith. Default is 0.5 (spherical leaf angle distribution)
@@ -85,7 +86,21 @@ if(terra::nlyr(img)>1){
   stop("Error: the function needs a single channel image")
 }
 
-myimg.mat <- matrix(terra::values(img, format='matrix'), ncol=ncol(img))
+if (tolower(thdmethod) == "dual") {
+  
+  res <- dual_thresholding(img)
+  
+  myimg.rst <- res$image
+  
+  th <- paste0(
+    round(res$thresholds, 2),
+    collapse = "_"
+  )
+  
+  msk <- myimg.rst == 0
+  
+} else { 
+  myimg.mat <- matrix(terra::values(img, format='matrix'), ncol=ncol(img))
 
 th <- autothresholdr::auto_thresh(round(myimg.mat), method=thdmethod, ignore_na = TRUE)
 th <- as.numeric(unlist(th))
@@ -93,6 +108,7 @@ myimg.rst <- terra::classify(img, rbind(c(-Inf,th,0),c( th,Inf,1)))
 terra::set.crs(myimg.rst, terra::crs(img))
 terra::set.ext(myimg.rst, terra::ext(img))
 terra::set.names(myimg.rst, base::names(img))
+}
 
 if (display==TRUE){
     terra::plot(myimg.rst,col=c('black','white'),main=paste('binarized',thdmethod,th,sep='_'), legend=FALSE)

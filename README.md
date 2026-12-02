@@ -4,6 +4,7 @@
 # coverR2
 
 <!-- badges: start -->
+
 <!-- badges: end -->
 
 <img src="inst/extdata/coveR-logo_HR.png" width="200"/>
@@ -17,14 +18,14 @@ al. 2007a](https://www.sciencedirect.com/science/article/pii/S0168192306003376)
 and it is based in acquiring upward-looking images of tree crowns using
 a *normal* lens, namely a lens with a restricted (typically 30°) field
 of view (FOV), although larger FOV images (e.g. those from camera traps
-or smartphones) can be considered.  
+or smartphones) can be considered.\
 
-The process of analyzing these images is substantially:  
-1) import a cover image;  
-2) create a binary image of canopy (0) and gaps (1);  
-3) further classify gaps based on their size (large and small gaps);  
+The process of analyzing these images is substantially:\
+1) import a cover image;\
+2) create a binary image of canopy (0) and gaps (1);\
+3) further classify gaps based on their size (large and small gaps);\
 4) apply theoretical gap formulas to relate canopy structure to gap
-fraction.  
+fraction.\
 
 # Installation
 
@@ -63,6 +64,45 @@ All these steps are performed by a single function `coveR2()`. The
 following sections illustrate step-by-step the whole workflow required
 to retrieve canopy attributes from DCP images.
 
+The general usage of `coveR2` is:
+
+``` r
+coveR2(filename,
+       channel=3,
+       thdmethod='Otsu',
+       gapmethod='macfarlane',
+       thd=1.3/100,
+       k=0.5,
+       crop=NULL,
+       export.image=FALSE,
+       display=TRUE,
+       message=TRUE)
+```
+
+where:
+
+- *filename* is the input image filename;
+
+- *channel* is the image channel (band) number;
+
+- *thdmethod* is the method used to threshold the image;
+
+- *gapmethod* is the method used to classify large gaps;
+
+- *thd* is the large gap threshold (if *gapmethod=‘marcfarlane’* is
+  selected);
+
+- *k* is the extinction coefficient required to calculate LAI;
+
+- *crop* is the number of lines to be removed from bottom image (in case
+  of camera traps with watermarks);
+
+- *export.image* allows to export image of classified gaps;
+
+- *display* allows to plot the result of image classification;
+
+- *message* allows to display message
+
 ## 1) Open an image and select the blue-channel.
 
 First we need to import an RGB image:
@@ -75,7 +115,7 @@ image <- system.file('extdata','IMG1.JPG',package='coveR2')
 <img src="man/figures/README-input-1.png" width="50%" style="display: block; margin: auto;" />
 
 The first step of the `coveR2` function allows to import the image as a
-single-channel raster, using `terra::rast(band=x)` functionality. The
+single-channel raster, using `terra::rast(lyrs=x)` functionality. The
 blue channel `coveR2(filename, channel=3`) is generally preferred as it
 enables highest contrast between sky and canopy pixels, easing image
 classification. This is well illustrated in the following figure:
@@ -106,6 +146,10 @@ al. 2017](https://dx.doi.org//10.1111/jmi.12474)) to define an image
 threshold. The default thresholding function used by `thd_blue` is
 ‘Otsu’. For other methods, see:
 <https://imagej.net/plugins/auto-threshold>
+
+Additionally, a dual thresholding method is performed setting
+`thdmethod = 'dual'` following Macfarlane (2011)
+\<<https://doi.org/10.1016/j.agrformet.2011.01.019>\>
 
 After this steps, a single channel binary (0,1) SpatRaster is created,
 which can be inspected with the `display` extra-argument:
@@ -148,10 +192,10 @@ the actual canopy considered. It can be selected via the
 
     #>   Var1   Freq     id     NR        gL
     #> 1    0 432282 IMG1_3 763264    Canopy
-    #> 2    1      1 IMG1_3 763264 Small_gap
-    #> 3    2    319 IMG1_3 763264 Small_gap
-    #> 4    3   1768 IMG1_3 763264 Small_gap
-    #> 5    4     12 IMG1_3 763264 Small_gap
+    #> 2    1      3 IMG1_3 763264 Small_gap
+    #> 3    2      1 IMG1_3 763264 Small_gap
+    #> 4    3      6 IMG1_3 763264 Small_gap
+    #> 5    4      4 IMG1_3 763264 Small_gap
     #> 6    5      1 IMG1_3 763264 Small_gap
 
 The function returns a dataframe of classified pixels into ‘Canopy’,

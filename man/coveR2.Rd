@@ -2,8 +2,8 @@
 % Please edit documentation in R/coveR2-package.R, R/coveR2.R
 \docType{package}
 \name{coveR2}
-\alias{coveR2}
 \alias{coveR2-package}
+\alias{coveR2}
 \title{coveR2: Process Digital Cover Photography Images of Tree Crowns}
 \usage{
 coveR2(
@@ -24,7 +24,8 @@ coveR2(
 
 \item{channel}{Integer. The band number corresponding to the blue channel. Default value is 3}
 
-\item{thdmethod}{Character. The method used to threshold the image, using the \code{\link[autothresholdr:auto_thresh]{autothresholdr::auto_thresh()}} function. For details, see \url{https://imagej.net/plugins/auto-threshold}. Default = 'Otsu'.}
+\item{thdmethod}{Character. The method used to threshold the image, using the \code{\link[autothresholdr:auto_thresh]{autothresholdr::auto_thresh()}} function. For details, see \url{https://imagej.net/plugins/auto-threshold}. Default = 'Otsu'.
+A dual thresholding is also considered using the \code{dual} function following Macfarlane 2011 \doi{10.1016/j.agrformet.2011.01.019}}
 
 \item{gapmethod}{Character. The method used to classify large and small gaps. Default = 'macfarlane'}
 
@@ -41,7 +42,7 @@ coveR2(
 \item{message}{Logical. It allows displaying messages.}
 }
 \description{
-Process Digital Cover Photography images of tree canopies to get canopy attributes like Foliage Cover and Leaf Area Index. Detailed description of the methods in \doi{10.1007/s00468-018-1666-3}.
+Process Digital Cover Photography images of tree canopies to get canopy attributes like Foliage Cover and Leaf Area Index. Detailed description of the methods in Chianucci et al. (2022) \doi{10.1007/s00468-018-1666-3}.
 
 The function calculates all the image processing steps and
 returns the output canopy attributes. It is also possible to export the classified image.
