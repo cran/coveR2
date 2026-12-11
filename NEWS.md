@@ -1,5 +1,12 @@
+# coveR2 1.2.0
+
+The two-corner (dual) method uses two thresholds for canopy/sky and mixed pixel, no size analysis is performed
+
+# coveR2 1.1.1
+`ignore_white =T` in `auto_thresh()`
+
 # coveR2 1.1.0
-A dual thresholding method is added setting thdmethod = 'dual' following Macfarlane (2011) <https://doi.org/10.1016/j.agrformet.2011.01.019>
+A two-corner thresholding method is added setting thdmethod = 'dual' following Macfarlane (2011) <https://doi.org/10.1016/j.agrformet.2011.01.019>
 
 # coveR 1.0.0
 

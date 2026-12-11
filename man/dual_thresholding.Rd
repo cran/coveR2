@@ -7,14 +7,11 @@
 dual_thresholding(img)
 }
 \arguments{
-\item{img}{SpatRaster. A single layer  image imported by  the \code{\link[terra:rast]{terra::rast()}} functionality.}
+\item{img}{SpatRaster. A single layer imported using the \code{\link[terra:rast]{terra::rast()}} functionality.}
 }
 \value{
 A binary single-layer image (SpatRaster)
 }
 \description{
-Dual thresholding method proposed by Macfarlane 2011 \doi{10.1016/j.agrformet.2011.01.019}
-}
-\seealso{
-Macfarlane 2011 \doi{10.1016/j.agrformet.2011.01.019}
+Dual thresholding method proposed by Macfarlane 2011 \doi{https://doi.org/10.1016/j.agrformet.2011.01.019}, modified.
 }

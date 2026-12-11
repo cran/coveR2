@@ -148,8 +148,9 @@ threshold. The default thresholding function used by `thd_blue` is
 <https://imagej.net/plugins/auto-threshold>
 
 Additionally, a dual thresholding method is performed setting
-`thdmethod = 'dual'` following Macfarlane (2011)
-\<<https://doi.org/10.1016/j.agrformet.2011.01.019>\>
+`thdmethod = 'dual'` following the two-corner method by Macfarlane
+(2011) \<<https://doi.org/10.1016/j.agrformet.2011.01.019>\>, which has
+been modified.
 
 After this steps, a single channel binary (0,1) SpatRaster is created,
 which can be inspected with the `display` extra-argument:
@@ -297,7 +298,7 @@ res
 #>   id          FC    CC     CP    Le     L    CI     k imgchannel gapmethod 
 #>   <chr>    <dbl> <dbl>  <dbl> <dbl> <dbl> <dbl> <dbl>      <dbl> <chr>     
 #> 1 IMG1.JPG 0.565 0.604 0.0646  1.67  3.31 0.503   0.5          3 macfarlane
-#> 2 IMG3.JPG 0.711 0.777 0.0847  2.48  3.83 0.647   0.5          3 macfarlane
+#> 2 IMG3.JPG 0.710 0.776 0.0852  2.48  3.82 0.648   0.5          3 macfarlane
 #> # ℹ 2 more variables: imgmethod <chr>, thd <dbl>
 ```
 

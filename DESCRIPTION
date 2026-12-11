@@ -1,7 +1,7 @@
 Package: coveR2
 Type: Package
 Title: Process Digital Cover Photography Images of Tree Crowns
-Version: 1.1.0
+Version: 1.2.0
 Authors@R: 
   c(person(given="Francesco",
           family="Chianucci",
@@ -31,10 +31,10 @@ Language: en-US
 Suggests: testthat (>= 2.0.0)
 Config/testthat/edition: 2
 NeedsCompilation: no
-Packaged: 2026-12-02 14:36:29 UTC; francescochianucci
+Packaged: 2026-12-11 09:43:09 UTC; francescochianucci
 Author: Francesco Chianucci [aut, cre] (ORCID:
     <https://orcid.org/0000-0002-5688-2060>),
   Nicola Puletti [aut] (ORCID: <https://orcid.org/0000-0002-2142-959X>),
   Carlotta Ferrara [aut] (ORCID: <https://orcid.org/0000-0001-5249-1196>)
 Repository: CRAN
-Date/Publication: 2026-12-02 15:10:02 UTC
+Date/Publication: 2026-12-11 14:32:06 UTC

@@ -102,7 +102,7 @@ if (tolower(thdmethod) == "dual") {
 } else { 
   myimg.mat <- matrix(terra::values(img, format='matrix'), ncol=ncol(img))
 
-th <- autothresholdr::auto_thresh(round(myimg.mat), method=thdmethod, ignore_na = TRUE)
+th <- autothresholdr::auto_thresh(round(myimg.mat), method=thdmethod, ignore_white=T, ignore_na = TRUE)
 th <- as.numeric(unlist(th))
 myimg.rst <- terra::classify(img, rbind(c(-Inf,th,0),c( th,Inf,1)))
 terra::set.crs(myimg.rst, terra::crs(img))
